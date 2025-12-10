@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>임난수 나무에 맺힌 사랑 이야기</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: "Pretendard", sans-serif;
+        background: linear-gradient(
+            to bottom,
+            #fff7f2 0%,
+            #ffecd9 15%,
+            #ffa256 40%,
+            #ff8b36 55%,
+            #ffa256 70%,
+            #ffecd9 85%,
+            #ffffff 100%
+        );
+        position: relative;
+    }
+
+    /* 나무 실루엣 */
+    .tree {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 55%;
+        height: 65%;
+        background: url('https://i.imgur.com/1FwZP1d.png') no-repeat center bottom;
+        background-size: contain;
+        opacity: 0.25; /* 은은하게 보이도록 */
+        pointer-events: none;
+    }
+
+    /* 메인 문장 */
+    h1 {
+        font-size: 42px;
+        color: #4c331e;
+        margin-bottom: 40px;
+        text-align: center;
+        z-index: 10;
+    }
+
+    /* 버튼 */
+    .btn {
+        width: 260px;
+        padding: 15px 0;
+        margin: 10px 0;
+        background: #4c331e;
+        color: white;
+        text-align: center;
+        border-radius: 40px;
+        font-size: 18px;
+        text-decoration: none;
+        transition: 0.2s;
+        z-index: 10;
+    }
+    .btn:hover {
+        background: #2e1f12;
+    }
+
+    /* 은행잎 애니메이션 */
+    .leaf {
+        position: absolute;
+        top: -10%;
+        width: 30px;
+        height: 30px;
+        background: url('https://i.imgur.com/fzE6r8d.png') no-repeat center;
+        background-size: contain;
+        animation: fall 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0.8;
+        }
+        70% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(110vh) rotate(240deg);
+            opacity: 0;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- 나무 이미지 -->
+    <div class="tree"></div>
+
+    <!-- 중앙 제목 -->
+    <h1>임난수 나무에 맺힌 사랑 이야기</h1>
+
+    <!-- 버튼 -->
+    <a href="#" class="btn">이야기 전문</a>
+    <a href="#" class="btn">만화로 보기</a>
+
+    <!-- 은행잎 여러 장 생성 -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            const leaf = document.createElement("div");
+            leaf.className = "leaf";
+            leaf.style.left = Math.random() * 100 + "vw";
+            leaf.style.animationDuration = 5 + Math.random() * 4 + "s";
+            leaf.style.animationDelay = Math.random() * 5 + "s";
+            leaf.style.transform = `rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(leaf);
+        }
+    </script>
+
+</body>
+</html>
